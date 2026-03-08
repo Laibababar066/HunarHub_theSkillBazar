@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { sampleNotes, noteCategories } from "@/data/notes";
 import NoteCard from "@/components/NoteCard";
 import { Link } from "react-router-dom";
+import notesBg from "@/assets/notes-hero-bg.jpg";
 
 export default function NotesMarket() {
   const [activeTab, setActiveTab] = useState("All");
@@ -11,19 +12,25 @@ export default function NotesMarket() {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-h-screen bg-background">
-      {/* Hero bar */}
-      <section className="border-b-2 border-foreground bg-secondary grain-overlay">
-        <div className="container mx-auto px-4 py-12 text-center">
-          <h1 className="mb-2 font-heading text-3xl font-extrabold md:text-4xl">📚 Buy & Sell Notes</h1>
-          <p className="mb-6 font-body text-muted-foreground">Past papers, lecture notes, solved assignments — all in PKR</p>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <img src={notesBg} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-foreground/70" />
+        <div className="relative container mx-auto px-4 py-20 text-center">
+          <h1 className="mb-3 font-heading text-3xl font-extrabold text-background md:text-5xl">
+            Buy & Sell Notes
+          </h1>
+          <p className="mb-8 font-body text-base text-background/80">
+            Past papers, lecture notes, solved assignments — all in PKR
+          </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link to="/post-task"
-              className="rounded-md border-2 border-foreground bg-primary px-6 py-3 font-heading text-sm font-bold uppercase text-primary-foreground shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-transform hover:scale-105">
-              SELL YOUR NOTES
+              className="rounded-md bg-primary px-6 py-3 font-heading text-sm font-bold uppercase text-primary-foreground transition-transform hover:scale-105">
+              Sell Your Notes
             </Link>
             <button onClick={() => setActiveTab("All")}
-              className="rounded-md border-2 border-foreground bg-card px-6 py-3 font-heading text-sm font-bold uppercase shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-transform hover:scale-105">
-              BROWSE ALL
+              className="rounded-md bg-background/20 px-6 py-3 font-heading text-sm font-bold uppercase text-background backdrop-blur transition-transform hover:scale-105 hover:bg-background/30">
+              Browse All
             </button>
           </div>
         </div>
