@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { sampleTasks, categories } from "@/data/tasks.js";
-import TaskCard from "@/components/TaskCard.jsx";
+import { sampleTasks, categories } from "@/data/tasks";
+import TaskCard from "@/components/TaskCard";
 import { Palette, Code, PenTool, Database, FileText, GraduationCap, Video, Share2, Upload, ShoppingCart, Clock, Users } from "lucide-react";
 import { useRef } from "react";
 

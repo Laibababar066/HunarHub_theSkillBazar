@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { sampleTasks } from "@/data/tasks.js";
-import { sampleNotes } from "@/data/notes.js";
+import { sampleTasks } from "@/data/tasks";
+import { sampleNotes } from "@/data/notes";
 import { Star, Edit, Bookmark } from "lucide-react";
 
 const statusColors = {
