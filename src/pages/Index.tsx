@@ -4,7 +4,7 @@ import { categories } from "@/data/tasks";
 import TaskCard from "@/components/TaskCard";
 import { Palette, Code, PenTool, Database, FileText, GraduationCap, Video, Share2, Upload, ShoppingCart, Clock } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { getTasks } from "@/lib/storage";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 30 },
@@ -44,11 +44,8 @@ export default function Index() {
   const [featuredTasks, setFeaturedTasks] = useState<any[]>([]);
 
   useEffect(() => {
-    const fetchFeatured = async () => {
-      const { data } = await supabase.from("tasks").select("*").order("created_at", { ascending: false }).limit(5);
-      if (data) setFeaturedTasks(data);
-    };
-    fetchFeatured();
+    const tasks = getTasks();
+    setFeaturedTasks(tasks.slice(0, 5));
   }, []);
 
   return (
