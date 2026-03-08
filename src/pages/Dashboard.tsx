@@ -22,6 +22,7 @@ const transactions = [
 ];
 
 export default function Dashboard() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("My Tasks");
 
   return (
