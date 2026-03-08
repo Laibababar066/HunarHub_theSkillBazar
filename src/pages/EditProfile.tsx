@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { supabase } from "@/integrations/supabase/client";
+import { getProfileByUserId, updateProfile } from "@/lib/storage";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
@@ -19,32 +19,23 @@ export default function EditProfile() {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     if (authLoading) return;
     if (!user) { navigate("/auth"); return; }
 
-    const fetchProfile = async () => {
-      const { data } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("user_id", user.id)
-        .single();
-
-      if (data) {
-        setDisplayName(data.display_name || "");
-        setBio(data.bio || "");
-        setUniversity(data.university || "");
-        setSkills(data.skills || []);
-        setAvatarUrl(data.avatar_url);
-      }
-      setLoading(false);
-    };
-    fetchProfile();
+    const profile = getProfileByUserId(user.id);
+    if (profile) {
+      setDisplayName(profile.display_name || "");
+      setBio(profile.bio || "");
+      setUniversity(profile.university || "");
+      setSkills(profile.skills || []);
+      setAvatarUrl(profile.avatar_url);
+    }
+    setLoading(false);
   }, [user, authLoading, navigate]);
 
-  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || !user) return;
 
@@ -53,27 +44,13 @@ export default function EditProfile() {
       return;
     }
 
-    setUploading(true);
-    const ext = file.name.split(".").pop();
-    const path = `${user.id}/avatar.${ext}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from("avatars")
-      .upload(path, file, { upsert: true });
-
-    if (uploadError) {
-      toast.error("Failed to upload avatar");
-      setUploading(false);
-      return;
-    }
-
-    const { data: { publicUrl } } = supabase.storage
-      .from("avatars")
-      .getPublicUrl(path);
-
-    setAvatarUrl(publicUrl + "?t=" + Date.now());
-    setUploading(false);
-    toast.success("Avatar uploaded!");
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result as string;
+      setAvatarUrl(dataUrl);
+      toast.success("Avatar uploaded!");
+    };
+    reader.readAsDataURL(file);
   };
 
   const addSkill = () => {
@@ -87,7 +64,7 @@ export default function EditProfile() {
     setSkills(skills.filter((s) => s !== skill));
   };
 
-  const handleSave = async () => {
+  const handleSave = () => {
     if (!user) return;
     if (!displayName.trim()) {
       toast.error("Display name is required");
@@ -95,16 +72,13 @@ export default function EditProfile() {
     }
 
     setSaving(true);
-    const { error } = await supabase
-      .from("profiles")
-      .update({
-        display_name: displayName.trim(),
-        bio: bio.trim() || null,
-        university: university.trim() || null,
-        skills,
-        avatar_url: avatarUrl,
-      })
-      .eq("user_id", user.id);
+    const { error } = updateProfile(user.id, {
+      display_name: displayName.trim(),
+      bio: bio.trim() || null,
+      university: university.trim() || null,
+      skills,
+      avatar_url: avatarUrl,
+    }) as any;
 
     if (error) {
       toast.error("Failed to save profile");
@@ -145,7 +119,6 @@ export default function EditProfile() {
               </div>
               <button
                 onClick={() => fileRef.current?.click()}
-                disabled={uploading}
                 className="absolute -bottom-1 -right-1 rounded-full border-2 border-foreground bg-primary p-1.5 text-primary-foreground transition-transform hover:scale-110"
               >
                 <Camera className="h-4 w-4" />
@@ -154,9 +127,7 @@ export default function EditProfile() {
             </div>
             <div>
               <p className="font-heading text-sm font-bold">Profile Photo</p>
-              <p className="font-body text-xs text-muted-foreground">
-                {uploading ? "Uploading..." : "JPG, PNG under 2MB"}
-              </p>
+              <p className="font-body text-xs text-muted-foreground">JPG, PNG under 2MB</p>
             </div>
           </div>
 

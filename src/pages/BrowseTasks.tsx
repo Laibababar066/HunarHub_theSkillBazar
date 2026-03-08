@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { categories } from "@/data/tasks";
 import TaskCard from "@/components/TaskCard";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { getTasks } from "@/lib/storage";
 
 const deadlineOptions = ["All", "Today", "This Week", "This Month"];
 const sortOptions = [
@@ -24,13 +24,8 @@ export default function BrowseTasks() {
   const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
-    const fetchTasks = async () => {
-      const { data, error } = await supabase.from("tasks").select("*").order("created_at", { ascending: false });
-      if (data) setTasks(data);
-      if (error) console.error(error);
-      setLoading(false);
-    };
-    fetchTasks();
+    setTasks(getTasks());
+    setLoading(false);
   }, []);
 
   const toggleCat = (cat: string) => {

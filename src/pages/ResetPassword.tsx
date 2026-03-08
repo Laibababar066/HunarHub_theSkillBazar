@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { supabase } from "@/integrations/supabase/client";
+import { updatePassword } from "@/lib/storage";
+import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 
@@ -9,17 +10,19 @@ export default function ResetPassword() {
   const [confirm, setConfirm] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const inputClass = "w-full rounded-md border-2 border-foreground bg-card px-4 py-3 font-body text-sm shadow-[3px_3px_0_0_hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-primary";
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (password.length < 6) { toast.error("Password must be at least 6 characters"); return; }
     if (password !== confirm) { toast.error("Passwords don't match"); return; }
+    if (!user) { toast.error("You must be logged in"); return; }
 
     setLoading(true);
-    const { error } = await supabase.auth.updateUser({ password });
-    if (error) toast.error(error.message);
+    const { error } = updatePassword(user.id, password);
+    if (error) toast.error(error);
     else {
       toast.success("Password updated! 🎉");
       navigate("/dashboard");
