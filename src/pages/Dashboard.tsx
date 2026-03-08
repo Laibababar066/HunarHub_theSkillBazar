@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { sampleTasks } from "@/data/tasks";
 import { sampleNotes } from "@/data/notes";
