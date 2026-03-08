@@ -5,7 +5,6 @@ import { lovable } from "@/integrations/lovable";
 import { toast } from "sonner";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { z } from "zod";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Invalid email"),
