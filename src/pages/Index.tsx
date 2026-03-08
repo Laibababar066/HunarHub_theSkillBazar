@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { sampleTasks, categories } from "@/data/tasks";
+import { categories } from "@/data/tasks";
 import TaskCard from "@/components/TaskCard";
-import { Palette, Code, PenTool, Database, FileText, GraduationCap, Video, Share2, Upload, ShoppingCart, Clock, Users } from "lucide-react";
-import { useRef } from "react";
+import { Palette, Code, PenTool, Database, FileText, GraduationCap, Video, Share2, Upload, ShoppingCart, Clock } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 30 },
@@ -11,12 +12,12 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.6, delay },
 });
 
-const categoryIcons = {
+const categoryIcons: Record<string, any> = {
   Design: Palette, Development: Code, Writing: PenTool, "Data Entry": Database,
   "Notes & PDFs": FileText, Tutoring: GraduationCap, "Video Editing": Video, "Social Media": Share2,
 };
 
-const categoryTasks = { Design: 24, Development: 18, Writing: 31, "Data Entry": 15, "Notes & PDFs": 42, Tutoring: 12, "Video Editing": 9, "Social Media": 20 };
+const categoryTasks: Record<string, number> = { Design: 24, Development: 18, Writing: 31, "Data Entry": 15, "Notes & PDFs": 42, Tutoring: 12, "Video Editing": 9, "Social Media": 20 };
 
 const floatingCards = [
   { text: "Need Figma logo — Rs. 500", rotate: -3, x: -20, y: 0 },
@@ -39,6 +40,15 @@ const steps = [
 
 export default function Index() {
   const scrollRef = useRef(null);
+  const [featuredTasks, setFeaturedTasks] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchFeatured = async () => {
+      const { data } = await supabase.from("tasks").select("*").order("created_at", { ascending: false }).limit(5);
+      if (data) setFeaturedTasks(data);
+    };
+    fetchFeatured();
+  }, []);
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -67,7 +77,6 @@ export default function Index() {
               </Link>
             </motion.div>
 
-            {/* Floating sample cards — minimal row */}
             <motion.div {...fadeUp(0.6)} className="mt-16 flex flex-wrap items-center justify-center gap-3">
               {floatingCards.map((card, i) => (
                 <motion.div
@@ -151,7 +160,7 @@ export default function Index() {
             <Link to="/browse" className="font-body text-sm font-semibold uppercase text-primary hover:underline">View All →</Link>
           </div>
           <div ref={scrollRef} className="flex gap-5 overflow-x-auto pb-4 scrollbar-hide" style={{ scrollbarWidth: "none" }}>
-            {sampleTasks.slice(0, 5).map((task, i) => (
+            {featuredTasks.map((task, i) => (
               <div key={task.id} className="min-w-[300px] flex-shrink-0">
                 <TaskCard task={task} index={i} />
               </div>

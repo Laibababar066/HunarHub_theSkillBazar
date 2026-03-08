@@ -1,9 +1,9 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
-import Fuse from "fuse.js";
-import { sampleTasks, categories } from "@/data/tasks";
+import { categories } from "@/data/tasks";
 import TaskCard from "@/components/TaskCard";
 import { Search, SlidersHorizontal, X } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const deadlineOptions = ["All", "Today", "This Week", "This Month"];
 const sortOptions = [
@@ -13,25 +13,39 @@ const sortOptions = [
   { label: "Most Applied", value: "applicants" },
 ];
 
-const fuse = new Fuse(sampleTasks, {
-  keys: ["title", "description", "category", "university"],
-  threshold: 0.4,
-});
-
 export default function BrowseTasks() {
+  const [tasks, setTasks] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
-  const [selectedCats, setSelectedCats] = useState([]);
+  const [selectedCats, setSelectedCats] = useState<string[]>([]);
   const [budgetRange, setBudgetRange] = useState([100, 50000]);
   const [deadline, setDeadline] = useState("All");
   const [sort, setSort] = useState("newest");
   const [showFilters, setShowFilters] = useState(false);
 
-  const toggleCat = (cat) => {
+  useEffect(() => {
+    const fetchTasks = async () => {
+      const { data, error } = await supabase.from("tasks").select("*").order("created_at", { ascending: false });
+      if (data) setTasks(data);
+      if (error) console.error(error);
+      setLoading(false);
+    };
+    fetchTasks();
+  }, []);
+
+  const toggleCat = (cat: string) => {
     setSelectedCats((prev) => prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]);
   };
 
   const filtered = useMemo(() => {
-    let results = query ? fuse.search(query).map((r) => r.item) : [...sampleTasks];
+    let results = [...tasks];
+
+    if (query) {
+      const q = query.toLowerCase();
+      results = results.filter((t) =>
+        t.title.toLowerCase().includes(q) || t.description.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)
+      );
+    }
 
     if (selectedCats.length > 0) {
       results = results.filter((t) => selectedCats.includes(t.category));
@@ -39,14 +53,14 @@ export default function BrowseTasks() {
     results = results.filter((t) => t.budget >= budgetRange[0] && t.budget <= budgetRange[1]);
 
     if (deadline === "Today") results = results.filter((t) => t.deadline === "Today");
-    else if (deadline === "This Week") results = results.filter((t) => t.deadline.includes("day") || t.deadline === "Today" || t.deadline.includes("week"));
+    else if (deadline === "This Week") results = results.filter((t) => t.deadline?.includes("day") || t.deadline === "Today" || t.deadline?.includes("week"));
 
     if (sort === "budget-desc") results.sort((a, b) => b.budget - a.budget);
     else if (sort === "budget-asc") results.sort((a, b) => a.budget - b.budget);
     else if (sort === "applicants") results.sort((a, b) => b.applicants - a.applicants);
 
     return results;
-  }, [query, selectedCats, budgetRange, deadline, sort]);
+  }, [query, selectedCats, budgetRange, deadline, sort, tasks]);
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-h-screen bg-background">
@@ -125,7 +139,11 @@ export default function BrowseTasks() {
 
           {/* Grid */}
           <main className="flex-1">
-            {filtered.length > 0 ? (
+            {loading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="font-heading text-lg">Loading tasks...</div>
+              </div>
+            ) : filtered.length > 0 ? (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {filtered.map((task, i) => <TaskCard key={task.id} task={task} index={i} />)}
               </div>
