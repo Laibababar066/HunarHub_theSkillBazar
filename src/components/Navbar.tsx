@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Browse Tasks", path: "/browse" },
   { label: "Notes Market", path: "/notes" },
   { label: "Find Tutor", path: "/browse?category=Tutoring" },
-  { label: "How it Works", path: "/#how-it-works" },
+  { label: "Guidelines", path: "/#guidelines" },
 ];
 
 export default function Navbar() {
