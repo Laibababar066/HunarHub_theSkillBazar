@@ -38,14 +38,6 @@ const steps = [
   { num: "03", title: "Get paid directly in PKR", desc: "HunarHub takes only 10% service fee. You keep 90% — secure payments, no currency conversion", icon: Clock },
 ];
 
-const guidelines = [
-  { title: "Be Specific", desc: "Clearly describe your task with deadlines and budget. The more detail, the better proposals you'll get." },
-  { title: "Fair Pricing", desc: "Pay fair rates. HunarHub takes a 10% service fee — the rest goes directly to the student." },
-  { title: "Respect Deadlines", desc: "Both parties must honor agreed deadlines. Late delivery or payment affects your rating." },
-  { title: "No Plagiarism", desc: "All work must be original. Copied content or academic dishonesty will result in a permanent ban." },
-  { title: "Keep It Professional", desc: "Communicate respectfully. Disputes are handled by our support team — no personal conflicts." },
-  { title: "Secure Payments", desc: "All transactions happen through HunarHub in PKR. Never pay outside the platform." },
-];
 
 export default function Index() {
   const scrollRef = useRef(null);

@@ -30,6 +30,7 @@ const App = () => (
             <Route path="/post-task" element={<PostTask />} />
             <Route path="/notes" element={<NotesMarket />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/guidelines" element={<Guidelines />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AnimatePresence>
