@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { sampleTasks } from "@/data/tasks";
 import { sampleNotes } from "@/data/notes";
@@ -21,6 +22,7 @@ const transactions = [
 ];
 
 export default function Dashboard() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("My Tasks");
 
   return (
@@ -57,7 +59,7 @@ export default function Dashboard() {
                 ))}
               </div>
 
-              <button className="mt-4 flex w-full items-center justify-center gap-2 rounded-md border-2 border-foreground bg-muted py-2 font-heading text-xs font-bold uppercase transition-colors hover:bg-primary hover:text-primary-foreground">
+              <button onClick={() => navigate("/edit-profile")} className="mt-4 flex w-full items-center justify-center gap-2 rounded-md border-2 border-foreground bg-muted py-2 font-heading text-xs font-bold uppercase transition-colors hover:bg-primary hover:text-primary-foreground">
                 <Edit className="h-3.5 w-3.5" /> Edit Profile
               </button>
             </div>
