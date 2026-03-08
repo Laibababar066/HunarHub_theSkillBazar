@@ -25,7 +25,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 border-b-2 border-foreground bg-background/95 backdrop-blur grain-overlay">
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-2 font-heading text-2xl font-extrabold tracking-tight">
-          <img src={logo} alt="HunarHub logo" className="h-8 w-8 object-contain" />
+          <img src={logo} alt="HunarHub logo" className="h-12 w-12 object-contain" />
           HunarHub
         </Link>
 
