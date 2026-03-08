@@ -28,7 +28,6 @@ export default function Navbar() {
           HunarHub
         </Link>
 
-        {/* Desktop links */}
         <div className="hidden items-center gap-6 md:flex">
           {navLinks.map((l) => (
             <Link
@@ -47,10 +46,7 @@ export default function Navbar() {
           <button onClick={toggleDark} className="rounded-md p-2 transition-colors hover:bg-muted" aria-label="Toggle dark mode">
             {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
-          <Link
-            to="/dashboard"
-            className="font-body text-sm font-semibold uppercase tracking-wide transition-colors hover:text-primary"
-          >
+          <Link to="/dashboard" className="font-body text-sm font-semibold uppercase tracking-wide transition-colors hover:text-primary">
             Dashboard
           </Link>
           <Link
@@ -61,7 +57,6 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile */}
         <div className="flex items-center gap-2 md:hidden">
           <button onClick={toggleDark} className="rounded-md p-2 hover:bg-muted" aria-label="Toggle dark mode">
             {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
@@ -82,25 +77,14 @@ export default function Navbar() {
           >
             <div className="flex flex-col gap-3 p-4">
               {navLinks.map((l) => (
-                <Link
-                  key={l.path}
-                  to={l.path}
-                  onClick={() => setMobileOpen(false)}
-                  className={`font-body text-sm font-semibold uppercase tracking-wide ${
-                    location.pathname === l.path ? "text-primary" : "text-foreground"
-                  }`}
-                >
+                <Link key={l.path} to={l.path} onClick={() => setMobileOpen(false)}
+                  className={`font-body text-sm font-semibold uppercase tracking-wide ${location.pathname === l.path ? "text-primary" : "text-foreground"}`}>
                   {l.label}
                 </Link>
               ))}
-              <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="font-body text-sm font-semibold uppercase tracking-wide">
-                Dashboard
-              </Link>
-              <Link
-                to="/post-task"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-md border-2 border-foreground bg-primary px-5 py-2 text-center font-heading text-sm font-bold uppercase text-primary-foreground"
-              >
+              <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="font-body text-sm font-semibold uppercase tracking-wide">Dashboard</Link>
+              <Link to="/post-task" onClick={() => setMobileOpen(false)}
+                className="rounded-md border-2 border-foreground bg-primary px-5 py-2 text-center font-heading text-sm font-bold uppercase text-primary-foreground">
                 JOIN FREE
               </Link>
             </div>

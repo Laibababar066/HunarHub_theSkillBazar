@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
-import type { Task } from "@/data/tasks";
 import { Clock, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const categoryColors: Record<string, string> = {
+const categoryColors = {
   Design: "bg-pink-200 text-pink-900",
   Development: "bg-blue-200 text-blue-900",
   Writing: "bg-yellow-200 text-yellow-900",
@@ -14,7 +13,7 @@ const categoryColors: Record<string, string> = {
   "Social Media": "bg-orange-200 text-orange-900",
 };
 
-export default function TaskCard({ task, index = 0 }: { task: Task; index?: number }) {
+export default function TaskCard({ task, index = 0 }) {
   const isUrgent = task.deadline === "Today" || task.deadline.includes("1 day");
 
   return (
@@ -30,9 +29,7 @@ export default function TaskCard({ task, index = 0 }: { task: Task; index?: numb
           {task.category}
         </span>
         {isUrgent && (
-          <span className="rounded-full bg-destructive px-2 py-0.5 font-body text-xs font-bold text-destructive-foreground">
-            URGENT
-          </span>
+          <span className="rounded-full bg-destructive px-2 py-0.5 font-body text-xs font-bold text-destructive-foreground">URGENT</span>
         )}
       </div>
 
@@ -63,10 +60,8 @@ export default function TaskCard({ task, index = 0 }: { task: Task; index?: numb
           </span>
         </div>
 
-        <Link
-          to={`/browse?task=${task.id}`}
-          className="mt-1 block rounded-md border-2 border-foreground bg-secondary py-2 text-center font-heading text-xs font-bold uppercase tracking-wide text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-        >
+        <Link to={`/browse?task=${task.id}`}
+          className="mt-1 block rounded-md border-2 border-foreground bg-secondary py-2 text-center font-heading text-xs font-bold uppercase tracking-wide text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
           VIEW TASK
         </Link>
       </div>

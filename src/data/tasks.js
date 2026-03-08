@@ -1,17 +1,4 @@
-export interface Task {
-  id: number;
-  title: string;
-  description: string;
-  category: string;
-  budget: number;
-  deadline: string;
-  university: string;
-  applicants: number;
-  poster: string;
-  status?: "Active" | "In Progress" | "Completed";
-}
-
-export const sampleTasks: Task[] = [
+export const sampleTasks = [
   { id: 1, title: "Design a logo for my clothing brand", description: "Need a modern, minimalist logo for a streetwear clothing brand targeting young Pakistanis.", category: "Design", budget: 1500, deadline: "2 days", university: "LUMS", applicants: 4, poster: "Fatima K.", status: "Active" },
   { id: 2, title: "CS101 FAST University Notes needed", description: "Looking for complete CS101 Introduction to Computing notes from FAST Islamabad.", category: "Notes", budget: 300, deadline: "1 week", university: "FAST", applicants: 2, poster: "Hamza R.", status: "Active" },
   { id: 3, title: "Data entry — 200 rows Excel", description: "Simple data entry task. Copy data from PDF to Excel spreadsheet, 200 rows.", category: "Data Entry", budget: 800, deadline: "3 days", university: "IBA", applicants: 7, poster: "Aisha M.", status: "In Progress" },

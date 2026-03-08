@@ -42,9 +42,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="flag-divider mt-8" />
-        <p className="mt-4 text-center font-body text-sm opacity-70">
-          Banaya Pakistan ke liye 🇵🇰
-        </p>
+        <p className="mt-4 text-center font-body text-sm opacity-70">Banaya Pakistan ke liye 🇵🇰</p>
       </div>
     </footer>
   );

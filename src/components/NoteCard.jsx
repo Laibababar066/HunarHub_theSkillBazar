@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
-import type { Note } from "@/data/notes";
 import { Star, FileText } from "lucide-react";
 
-export default function NoteCard({ note, index = 0 }: { note: Note; index?: number }) {
+export default function NoteCard({ note, index = 0 }) {
   const initials = note.title.split(" ").slice(0, 2).map(w => w[0]).join("");
   const bgColors = ["bg-primary", "bg-accent", "bg-destructive", "bg-secondary"];
   const bgColor = bgColors[note.id % bgColors.length];
@@ -24,9 +23,7 @@ export default function NoteCard({ note, index = 0 }: { note: Note; index?: numb
         <p className="mb-2 font-body text-xs text-muted-foreground">{note.university}</p>
 
         <div className="mb-3 flex items-center gap-3 font-body text-xs text-muted-foreground">
-          <span className="flex items-center gap-1">
-            <FileText className="h-3.5 w-3.5" /> {note.pages} pages
-          </span>
+          <span className="flex items-center gap-1"><FileText className="h-3.5 w-3.5" /> {note.pages} pages</span>
           <span className="rounded bg-muted px-1.5 py-0.5 font-semibold">PDF</span>
         </div>
 

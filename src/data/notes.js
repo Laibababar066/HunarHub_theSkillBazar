@@ -1,17 +1,4 @@
-export interface Note {
-  id: number;
-  title: string;
-  university: string;
-  pages: number;
-  price: number;
-  rating: number;
-  reviews: number;
-  category: string;
-  sales?: number;
-  earned?: number;
-}
-
-export const sampleNotes: Note[] = [
+export const sampleNotes = [
   { id: 1, title: "CS101 Complete Notes", university: "FAST", pages: 62, price: 200, rating: 4.9, reviews: 41, category: "CS & IT", sales: 41, earned: 8200 },
   { id: 2, title: "Calculus Past Papers 5 Years", university: "UET Lahore", pages: 34, price: 150, rating: 4.7, reviews: 28, category: "Engineering", sales: 28, earned: 4200 },
   { id: 3, title: "Financial Accounting Solved", university: "IBA Karachi", pages: 88, price: 350, rating: 4.8, reviews: 19, category: "Business", sales: 19, earned: 6650 },
