@@ -48,56 +48,6 @@ export default function BrowseTasks() {
     return results;
   }, [query, selectedCats, budgetRange, deadline, sort]);
 
-  const FilterSidebar = () => (
-    <div className="space-y-6">
-      <div>
-        <h3 className="mb-3 font-heading text-sm font-bold uppercase">Category</h3>
-        <div className="space-y-2">
-          {categories.map((cat) => (
-            <label key={cat} className="flex cursor-pointer items-center gap-2 font-body text-sm">
-              <input type="checkbox" checked={selectedCats.includes(cat)} onChange={() => toggleCat(cat)}
-                className="h-4 w-4 rounded border-foreground accent-primary" />
-              {cat}
-            </label>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <h3 className="mb-3 font-heading text-sm font-bold uppercase">Budget (PKR)</h3>
-        <div className="flex items-center gap-2 font-body text-sm">
-          <span>Rs. {budgetRange[0].toLocaleString()}</span>
-          <span>—</span>
-          <span>Rs. {budgetRange[1].toLocaleString()}</span>
-        </div>
-        <input type="range" min={100} max={50000} step={100} value={budgetRange[1]}
-          onChange={(e) => setBudgetRange([budgetRange[0], Number(e.target.value)])}
-          className="mt-2 w-full accent-primary" />
-      </div>
-
-      <div>
-        <h3 className="mb-3 font-heading text-sm font-bold uppercase">Deadline</h3>
-        <div className="space-y-2">
-          {deadlineOptions.map((d) => (
-            <label key={d} className="flex cursor-pointer items-center gap-2 font-body text-sm">
-              <input type="radio" name="deadline" checked={deadline === d} onChange={() => setDeadline(d)}
-                className="accent-primary" />
-              {d}
-            </label>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <h3 className="mb-3 font-heading text-sm font-bold uppercase">Sort By</h3>
-        <select value={sort} onChange={(e) => setSort(e.target.value)}
-          className="w-full rounded-md border-2 border-foreground bg-card px-3 py-2 font-body text-sm">
-          {sortOptions.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-        </select>
-      </div>
-    </div>
-  );
-
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
@@ -123,7 +73,53 @@ export default function BrowseTasks() {
                 <span className="font-heading text-sm font-bold uppercase">Filters</span>
                 <button onClick={() => setShowFilters(false)}><X className="h-5 w-5" /></button>
               </div>
-              <FilterSidebar />
+              <div className="space-y-6">
+                <div>
+                  <h3 className="mb-3 font-heading text-sm font-bold uppercase">Category</h3>
+                  <div className="space-y-2">
+                    {categories.map((cat) => (
+                      <label key={cat} className="flex cursor-pointer items-center gap-2 font-body text-sm">
+                        <input type="checkbox" checked={selectedCats.includes(cat)} onChange={() => toggleCat(cat)}
+                          className="h-4 w-4 rounded border-foreground accent-primary" />
+                        {cat}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="mb-3 font-heading text-sm font-bold uppercase">Budget (PKR)</h3>
+                  <div className="flex items-center gap-2 font-body text-sm">
+                    <span>Rs. {budgetRange[0].toLocaleString()}</span>
+                    <span>—</span>
+                    <span>Rs. {budgetRange[1].toLocaleString()}</span>
+                  </div>
+                  <input type="range" min={100} max={50000} step={100} value={budgetRange[1]}
+                    onChange={(e) => setBudgetRange([budgetRange[0], Number(e.target.value)])}
+                    className="mt-2 w-full accent-primary" />
+                </div>
+
+                <div>
+                  <h3 className="mb-3 font-heading text-sm font-bold uppercase">Deadline</h3>
+                  <div className="space-y-2">
+                    {deadlineOptions.map((d) => (
+                      <label key={d} className="flex cursor-pointer items-center gap-2 font-body text-sm">
+                        <input type="radio" name="deadline" checked={deadline === d} onChange={() => setDeadline(d)}
+                          className="accent-primary" />
+                        {d}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="mb-3 font-heading text-sm font-bold uppercase">Sort By</h3>
+                  <select value={sort} onChange={(e) => setSort(e.target.value)}
+                    className="w-full rounded-md border-2 border-foreground bg-card px-3 py-2 font-body text-sm">
+                    {sortOptions.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                  </select>
+                </div>
+              </div>
             </div>
           </aside>
 
