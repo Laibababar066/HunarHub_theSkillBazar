@@ -97,12 +97,7 @@ export default function PostTask() {
         <h1 className="mb-2 font-heading text-3xl font-extrabold md:text-4xl">Post Apna Task</h1>
         <p className="mb-8 font-body text-muted-foreground">Fill in the details — students will apply within hours</p>
 
-        {/* Gemini key */}
-        <div className="mb-8 rounded-md border-2 border-dashed border-muted-foreground/30 bg-muted/50 p-4">
-          <label className="mb-1 block font-body text-xs font-semibold uppercase text-muted-foreground">Gemini API Key (for AI price suggestions)</label>
-          <input type="password" value={geminiKey} onChange={(e) => setGeminiKey(e.target.value)}
-            placeholder="Enter your Gemini API key" className={inputClass} />
-        </div>
+
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
