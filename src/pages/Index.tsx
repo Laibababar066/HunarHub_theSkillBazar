@@ -43,43 +43,42 @@ export default function Index() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-secondary truck-art-pattern grain-overlay">
-        <div className="container mx-auto px-4 py-20 md:py-28">
-          <div className="grid items-center gap-12 md:grid-cols-2">
-            <div>
-              <motion.h1 {...fadeUp(0)} className="mb-4 font-heading text-4xl font-extrabold leading-[1.1] md:text-6xl">
-                Pakistan Ka Apna Skill Bazaar
-              </motion.h1>
-              <motion.p {...fadeUp(0.2)} className="mb-8 max-w-lg font-body text-lg text-muted-foreground">
-                Post tasks. Sell notes. Learn from peers. All in PKR.
-              </motion.p>
-              <motion.div {...fadeUp(0.4)} className="flex flex-wrap gap-4">
-                <Link to="/post-task"
-                  className="rounded-md border-2 border-foreground bg-primary px-7 py-3 font-heading text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-[4px_4px_0_0_hsl(var(--foreground))] transition-transform hover:scale-105">
-                  POST A TASK
-                </Link>
-                <Link to="/browse"
-                  className="rounded-md border-2 border-foreground bg-card px-7 py-3 font-heading text-sm font-bold uppercase tracking-wide shadow-[4px_4px_0_0_hsl(var(--foreground))] transition-transform hover:scale-105">
-                  BROWSE TASKS
-                </Link>
-              </motion.div>
-            </div>
+      <section className="relative bg-background">
+        <div className="container mx-auto px-4 py-24 md:py-36">
+          <div className="mx-auto max-w-3xl text-center">
+            <motion.div {...fadeUp(0)} className="mb-6 inline-block rounded-full border-2 border-foreground bg-primary/10 px-4 py-1.5 font-body text-xs font-semibold uppercase tracking-widest text-primary">
+              🇵🇰 Pakistan's #1 Student Marketplace
+            </motion.div>
+            <motion.h1 {...fadeUp(0.15)} className="mb-6 font-heading text-5xl font-extrabold leading-[1.05] text-foreground md:text-7xl">
+              Pakistan Ka Apna<br />
+              <span className="text-primary">Skill Bazaar</span>
+            </motion.h1>
+            <motion.p {...fadeUp(0.3)} className="mx-auto mb-10 max-w-md font-body text-lg leading-relaxed text-muted-foreground">
+              Post tasks. Sell notes. Learn from peers. All in PKR.
+            </motion.p>
+            <motion.div {...fadeUp(0.45)} className="flex flex-wrap items-center justify-center gap-4">
+              <Link to="/post-task"
+                className="rounded-md border-2 border-foreground bg-primary px-8 py-3.5 font-heading text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-[4px_4px_0_0_hsl(var(--foreground))] transition-transform hover:scale-105">
+                POST A TASK
+              </Link>
+              <Link to="/browse"
+                className="rounded-md border-2 border-foreground bg-background px-8 py-3.5 font-heading text-sm font-bold uppercase tracking-wide text-foreground shadow-[4px_4px_0_0_hsl(var(--foreground))] transition-transform hover:scale-105">
+                BROWSE TASKS
+              </Link>
+            </motion.div>
 
-            {/* Floating cards */}
-            <div className="relative hidden h-80 md:block">
+            {/* Floating sample cards — minimal row */}
+            <motion.div {...fadeUp(0.6)} className="mt-16 flex flex-wrap items-center justify-center gap-3">
               {floatingCards.map((card, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 40, rotate: 0 }}
-                  animate={{ opacity: 1, y: card.y, rotate: card.rotate, x: card.x }}
-                  transition={{ delay: 0.6 + i * 0.2, duration: 0.7, type: "spring" }}
-                  className="absolute left-1/4 rounded-md border-2 border-foreground bg-card px-5 py-4 font-heading text-sm font-bold shadow-[4px_4px_0_0_hsl(var(--foreground))]"
-                  style={{ top: `${i * 30}%` }}
+                  whileHover={{ y: -3 }}
+                  className="rounded-md border-2 border-foreground bg-card px-4 py-2.5 font-body text-sm font-medium shadow-[3px_3px_0_0_hsl(var(--foreground))]"
                 >
                   {card.text}
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
