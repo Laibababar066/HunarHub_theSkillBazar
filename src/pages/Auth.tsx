@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable";
 import { toast } from "sonner";
 import { Link, useNavigate } from "react-router-dom";
+import { z } from "zod";
 import { z } from "zod";
 
 const loginSchema = z.object({
