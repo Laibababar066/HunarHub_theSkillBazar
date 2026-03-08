@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { categories } from "@/data/tasks.js";
+import { categories } from "@/data/tasks";
 import { toast } from "sonner";
 import { Sparkles } from "lucide-react";
 
