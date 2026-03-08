@@ -57,7 +57,7 @@ export default function Dashboard() {
                 ))}
               </div>
 
-              <button className="mt-4 flex w-full items-center justify-center gap-2 rounded-md border-2 border-foreground bg-muted py-2 font-heading text-xs font-bold uppercase transition-colors hover:bg-primary hover:text-primary-foreground">
+              <button onClick={() => navigate("/edit-profile")} className="mt-4 flex w-full items-center justify-center gap-2 rounded-md border-2 border-foreground bg-muted py-2 font-heading text-xs font-bold uppercase transition-colors hover:bg-primary hover:text-primary-foreground">
                 <Edit className="h-3.5 w-3.5" /> Edit Profile
               </button>
             </div>
