@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { sampleNotes, noteCategories } from "@/data/notes.js";
-import NoteCard from "@/components/NoteCard.jsx";
+import { sampleNotes, noteCategories } from "@/data/notes";
+import NoteCard from "@/components/NoteCard";
 import { Link } from "react-router-dom";
 
 export default function NotesMarket() {

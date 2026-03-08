@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import Fuse from "fuse.js";
-import { sampleTasks, categories } from "@/data/tasks.js";
-import TaskCard from "@/components/TaskCard.jsx";
+import { sampleTasks, categories } from "@/data/tasks";
+import TaskCard from "@/components/TaskCard";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 
 const deadlineOptions = ["All", "Today", "This Week", "This Month"];
