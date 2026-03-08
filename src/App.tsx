@@ -9,6 +9,7 @@ import BrowseTasks from "./pages/BrowseTasks";
 import PostTask from "./pages/PostTask";
 import NotesMarket from "./pages/NotesMarket";
 import Dashboard from "./pages/Dashboard";
+import Guidelines from "./pages/Guidelines";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
