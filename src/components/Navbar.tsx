@@ -4,6 +4,7 @@ import { Menu, X, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
+  { label: "Home", path: "/" },
   { label: "Browse Tasks", path: "/browse" },
   { label: "Notes Market", path: "/notes" },
   { label: "Find Tutor", path: "/browse?category=Tutoring" },
