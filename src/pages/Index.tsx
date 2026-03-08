@@ -33,9 +33,9 @@ const stats = [
 ];
 
 const steps = [
-  { num: "01", title: "Post your task or upload notes", desc: "Describe what you need or share your knowledge", icon: Upload },
-  { num: "02", title: "Students apply or buyers purchase", desc: "Get proposals from talented peers across Pakistan", icon: ShoppingCart },
-  { num: "03", title: "Get paid directly in PKR", desc: "Secure payments, no currency conversion needed", icon: Clock },
+  { num: "01", title: "Post your task or upload notes", desc: "Describe what you need or share your knowledge — it's completely free to post", icon: Upload },
+  { num: "02", title: "Students apply or buyers purchase", desc: "Get proposals from talented peers across Pakistan. Review, compare, and pick the best fit", icon: ShoppingCart },
+  { num: "03", title: "Get paid directly in PKR", desc: "HunarHub takes only 10% service fee. You keep 90% — secure payments, no currency conversion", icon: Clock },
 ];
 
 export default function Index() {
