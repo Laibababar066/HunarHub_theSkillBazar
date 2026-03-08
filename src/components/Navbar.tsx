@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Zap, Menu, X, Moon, Sun } from "lucide-react";
+import { Menu, X, Moon, Sun } from "lucide-react";
+import logo from "@/assets/logo.png";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
@@ -23,8 +24,8 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 border-b-2 border-foreground bg-background/95 backdrop-blur grain-overlay">
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
-        <Link to="/" className="flex items-center gap-1.5 font-heading text-2xl font-extrabold tracking-tight">
-          <Zap className="h-6 w-6 text-primary" />
+        <Link to="/" className="flex items-center gap-2 font-heading text-2xl font-extrabold tracking-tight">
+          <img src={logo} alt="HunarHub logo" className="h-8 w-8 object-contain" />
           HunarHub
         </Link>
 
