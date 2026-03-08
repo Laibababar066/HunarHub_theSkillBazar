@@ -116,7 +116,7 @@ export default function Index() {
       <div className="flag-divider" />
 
       {/* HOW IT WORKS */}
-      <section id="how-it-works" className="bg-background grain-overlay py-20">
+      <section className="bg-background grain-overlay py-20">
         <div className="container mx-auto px-4">
           <h2 className="mb-12 text-center font-heading text-3xl font-extrabold md:text-4xl">How It Works</h2>
           <div className="grid gap-8 md:grid-cols-3">
@@ -132,6 +132,25 @@ export default function Index() {
                 </motion.div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <div className="flag-divider" />
+
+      {/* GUIDELINES */}
+      <section id="guidelines" className="bg-background grain-overlay py-20">
+        <div className="container mx-auto px-4">
+          <h2 className="mb-4 text-center font-heading text-3xl font-extrabold md:text-4xl">Guidelines & Rules</h2>
+          <p className="mb-12 text-center font-body text-muted-foreground">Follow these to keep HunarHub safe and fair for everyone</p>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {guidelines.map((g, i) => (
+              <motion.div key={i} whileHover={{ y: -3 }}
+                className="rounded-md border-2 border-foreground bg-card p-6 shadow-[3px_3px_0_0_hsl(var(--foreground))]">
+                <h3 className="mb-2 font-heading text-base font-bold">{g.title}</h3>
+                <p className="font-body text-sm text-muted-foreground">{g.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
